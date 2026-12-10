@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included. The zero-dimensional case is excluded by 1 ≤ n, and the value of an extension at zero plays no role.",
+      "clause": "positive_dimension_and_functions",
+      "conclusion": "Both predicates are compared for the same dimension and the same scalar function, whose values enter only on positive matrix spectra.",
+      "definitions": "The arbitrary function on the positive half-line is represented by a total real function using an arbitrary extension outside that half-line.",
+      "dependencies": "This correspondence uses the finite positive spectra of the Hermitian inputs and the extension independence of the matrix functional calculus.",
+      "hypotheses": "Positivity of the dimension is the sole outer premise. The conjecture states the function domain without a differentiability or continuity premise.",
+      "nonvacuity": "At every allowed dimension the identity has positive spectrum. Every real function on the positive half-line admits a total real extension.",
+      "quantifiers": "The outer quantifier ranges over every natural number satisfying 1 ≤ n and then over every real-valued scalar function.",
+      "scope_and_credit": "The dimension and function scope follows the authors' Conjecture 4.10 with the all-degree wording on p. 22. The differentiable degree-two theorem has separate hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Semidefinite and zero differences are admissible. A matrix on the boundary of the positive definite cone is excluded as an endpoint.",
+      "clause": "matrix_domain_and_order",
+      "conclusion": "The inequalities apply on Loewner ordered intervals in the positive definite cone, matching the domain and relation in the paper.",
+      "definitions": "Matrix (Fin n) (Fin n) ℂ gives the complex square matrix type. PosDef includes Hermiticity, and the scoped MatrixOrder is the Loewner order by positive semidefinite difference.",
+      "dependencies": "The scoped MatrixOrder and ComplexOrder support matrix positive semidefiniteness and comparisons. The matrix entries remain complex.",
+      "hypotheses": "Each input matrix must be positive definite. The two comparisons on an ordered triple each require a positive semidefinite difference.",
+      "nonvacuity": "For each n ≥ 1, I, 2I, and 3I form an ordered triple of positive definite complex matrices of size n.",
+      "quantifiers": "The radial predicate universally quantifies three square complex matrices of a common dimension n. The monotonicity predicate uses ordered pairs of the same type.",
+      "scope_and_credit": "The cone and order follow §2 and Definition 2.1 of Czerwińska, Franco, and Merino. No entrywise order condition is imposed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues receive the same scalar value. All evaluations occur on positive spectral points, so the extension at nonpositive reals is immaterial.",
+      "clause": "spectral_functional_calculus",
+      "conclusion": "This operation supplies the matrices compared in Loewner order and the matrices subtracted in both Frobenius bounds.",
+      "definitions": "On a Hermitian matrix, cfc f A applies f to each eigenvalue in a unitary diagonalization and conjugates back by that unitary.",
+      "dependencies": "Mathlib supplies the real continuous functional calculus for self-adjoint matrices. Continuity here is on the finite spectrum.",
+      "hypotheses": "The matrix hypotheses guarantee Hermiticity and positive real eigenvalues. Any function restricts continuously to a finite spectrum.",
+      "nonvacuity": "On the admissible matrix tI for positive t, the function evaluates to f(t)I and can therefore vary with the scalar function.",
+      "quantifiers": "The same scalar function is applied to the spectrum of each matrix quantified in the two predicates.",
+      "scope_and_credit": "The paper introduces the spectral formula for continuous functions in §2. Its finite spectral expression implements the unrestricted function as written in Conjecture 4.10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero difference has norm zero. Constant f is allowed and gives zero distance even for distinct inputs, as permitted by Remark 1.2.",
+      "clause": "frobenius_distance",
+      "conclusion": "Norm symmetry under negation identifies the README's f(A) − f(B) convention with the reversed difference used in the Lean inequalities.",
+      "definitions": "The linear equivalence cfmVectorize identifies matrix entries with Fin n × Fin n coordinates. The EuclideanSpace norm is the square root of their squared moduli summed over both indices.",
+      "dependencies": "The norm depends on LinearEquiv.curry, WithLp.linearEquiv at exponent two, and the Euclidean norm on complex-valued coordinates.",
+      "hypotheses": "The norm is applied to differences of spectral function values. The source radial property requires only a nonnegative distance function.",
+      "nonvacuity": "For the identity scalar function, the distance between I and 2I is the Frobenius norm of I, which is positive at each n ≥ 1.",
+      "quantifiers": "For each pair at fixed n, the Frobenius norm sums the squared magnitudes of all n² entries across the n rows and n columns.",
+      "scope_and_credit": "The fixed norm is Frobenius as in equation (1). The discussion of general unitarily invariant norms in §5 has its own scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "C may equal A or B. These cases give one zero distance and one distance equal to the common upper bound.",
+      "clause": "both_radial_bounds",
+      "conclusion": "Lean uses conjunction for the two non-strict inequalities in Definition 1.1. Symmetry of the Frobenius norm accounts for the sign conventions in the differences.",
+      "definitions": "The first bound measures the distance from A to C. The second measures the distance from C to B. Both compare to the distance from A to B.",
+      "dependencies": "The proof obligation uses the finite spectral matrix function, the entrywise Euclidean norm, and scoped Loewner order.",
+      "hypotheses": "A, C, and B are positive definite and satisfy A ≤ C and C ≤ B in the Loewner order. No commutativity or strict inequality is assumed.",
+      "nonvacuity": "The identity scalar function satisfies the bounds by Proposition 3.9, and scalar multiples of the identity provide ordered triples with distinct endpoints.",
+      "quantifiers": "The quantifiers range over every ordered triple A, C, B in the fixed positive definite cone, with a single property requiring both bounds.",
+      "scope_and_credit": "The predicate is Definition 1.1 applied in the opening of §4. It retains both endpoint comparisons on the entire cone at the given order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal inputs are allowed and satisfy both inequalities by reflexivity. Constant functions may satisfy both branches at once.",
+      "clause": "uniform_monotonicity_directions",
+      "conclusion": "The predicate holds when at least one uniform branch is true for all pairs at that degree, as specified by the definition.",
+      "definitions": "The increasing branch preserves the Loewner order of f(A) and f(B). The decreasing branch reverses their order.",
+      "dependencies": "The comparisons rely on real spectral functional calculus and Mathlib's scoped Loewner order on complex matrices.",
+      "hypotheses": "Both branches assume A.PosDef, B.PosDef, and A ≤ B. These are exactly the pair-domain hypotheses from Definition 2.15 on the positive half-line.",
+      "nonvacuity": "Positive scalar multiples of the identity give distinct comparable pairs in every positive dimension. The choices f(t) = t and f(t) = −t exhibit the two possible global directions.",
+      "quantifiers": "Each branch universally quantifies all comparable positive definite pairs of size n. The disjunction encloses both complete universal statements.",
+      "scope_and_credit": "The two directions belong to the authors' Definition 2.15. The fixed TrureTuring counterexample disproves both branches for one function in dimension three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one and constant functions are included. The theorem for differentiable functions in degree two addresses a restricted part of the universal target.",
+      "clause": "universal_equivalence",
+      "conclusion": "The frozen declaration fixes the complete equivalence. Proposition 3.9 establishes the direction from matrix monotonicity to radial convexity, which is the right-to-left implication here.",
+      "definitions": "The left predicate is the pair of Frobenius distance bounds on ordered triples. The right predicate is matrix monotonicity in either uniform Loewner direction.",
+      "dependencies": "The frozen proposition imports Mathlib and unfolds its own predicates. The companion disproof cites the fixed TrureTuring result in a separate proof file.",
+      "hypotheses": "The biconditional is subject to the positive dimension and the matrix-domain conditions internal to the two predicates. Differentiability is absent from the conjecture.",
+      "nonvacuity": "The quantifiers have concrete instances at dimensions one and three. The fixed upstream statement tests the universal equivalence with its dimension-three witness.",
+      "quantifiers": "The biconditional is inside the universal quantifiers for every positive dimension and every scalar function on the positive half-line as represented by extension.",
+      "scope_and_credit": "The authors proposed the universal equivalence. Theorem 4.11 gives their differentiable degree-two converse. The degree-three disproof is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7df8c012ecbb469ded0695fe6614237384d8be60a09eebd4f236056a797e38b1",
+  "repository": "lean4human/L4H-20261210-084020-CE4D-CzerwinskaFrancoMerinoRadialConvexityMatrixMonotonicity",
+  "reviewer_operation": "site-review-3WCFkwh-l33n2Y0x3wGdy2esl_bpeXT4bkD-4sj49KM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions retain each part of Conjecture 4.10 and its definitions. The audit traces the positive dimension and function domain, the complex positive definite cone and Loewner relation, the spectral matrix function, the Frobenius distance, the conjunction of endpoint bounds, both uniform monotonicity directions, and the complete universally quantified equivalence. The paper's established directions and its further questions in §5 have distinct source coordinates.",
+  "source_digest": "2654cb8c45228ea1e72d8679420db82c2b4329c805f19bb388a5c5fba573757c",
+  "target_id": "proposition"
+}
