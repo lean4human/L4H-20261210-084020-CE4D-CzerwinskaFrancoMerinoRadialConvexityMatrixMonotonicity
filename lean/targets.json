@@ -24,6 +24,30 @@
           "value": "猜想问的是，矩阵有序区间上两条端点距离不等式能否判定同一矩阵维度的 Loewner 单调性。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one, equal endpoints, singular positive semidefinite increments, repeated eigenvalues, and constant scalar functions are included. Positive definiteness keeps the matrices' spectra away from zero.",
+        "correspondence": {
+          "conclusion": "For each allowable dimension and scalar function, the two radial bounds at every ordered triple hold if and only if one of the two uniform monotonicity directions holds on all ordered pairs.",
+          "correspondence": "The frozen Target.lean uses positive definite complex matrices, scoped matrix order, finite spectral calculus, and the Euclidean norm of all complex entries. The predicate order matches the frozen README.",
+          "definitions": "Definition 1.1 gives both endpoint bounds, Definition 2.1 gives Loewner order, Definition 2.15 gives the two uniform directions, and equation (1) gives the Frobenius norm.",
+          "hypotheses": "The dimension is a positive integer. The scalar function is real-valued on the positive half-line. All matrices tested are complex Hermitian positive definite with the indicated Loewner comparisons.",
+          "reviewer": "site-review-3WCFkwh-l33n2Y0x3wGdy2esl_bpeXT4bkD-4sj49KM",
+          "scope": "The target is the Frobenius conjecture over all positive dimensions. Proposition 3.9, Theorem 4.11, and the questions about other norms in §5 have independently identified scopes.",
+          "source_statement": "Conjecture 4.10 on p. 17 of arXiv:2610.17393v1 equates Frobenius radial convexity of order n with matrix monotonicity of degree n. The same assertion appears in the introduction and the discussion on p. 22."
+        },
+        "dependencies": "Mathlib provides the Loewner matrix order, positive definiteness, real continuous functional calculus on finite spectra, and Euclidean spaces. The frozen target relies on its local definitions and imports only Mathlib.",
+        "domains": "Positive definite elements of Matrix (Fin n) (Fin n) ℂ have finite positive spectra. Any scalar function on the positive half-line extends to a real function, and cfc depends only on the values at those spectral points.",
+        "evidence": {
+          "audit_sha256": "c01a0dc8039d59b4d64b0b13a9e1ea00cf8758b1a4e4089b82c0796e9a8034f9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7df8c012ecbb469ded0695fe6614237384d8be60a09eebd4f236056a797e38b1"
+        },
+        "nonvacuity": "For every positive n, I ≤ 2I ≤ 3I gives admissible triples, and the identity scalar function gives admissible Loewner monotone maps. The cited result tests the universal statement at n = 3.",
+        "preparer": "site-publication-8dc22e1eb5644f3ddf3e092008cd0a8dee14df61",
+        "reviewer": "site-review-3WCFkwh-l33n2Y0x3wGdy2esl_bpeXT4bkD-4sj49KM",
+        "source_sha256": "2654cb8c45228ea1e72d8679420db82c2b4329c805f19bb388a5c5fba573757c",
+        "target_digest": "3dd09762940779d52bfe4efc174768e63f42293a454bc91a3ef72af67e19eea5"
+      },
       "source": {
         "authors": [
           "Malgorzata M. Czerwińska",
@@ -36,7 +60,7 @@
         "revision": "8dc22e1eb5644f3ddf3e092008cd0a8dee14df61",
         "sha256": "2654cb8c45228ea1e72d8679420db82c2b4329c805f19bb388a5c5fba573757c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3dd09762940779d52bfe4efc174768e63f42293a454bc91a3ef72af67e19eea5"
     }
   }
