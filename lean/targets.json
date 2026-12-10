@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-084020-CE4D-CzerwinskaFrancoMerinoRadialConvexityMatrixMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 1$ be an integer and let $f:(0,\\infty)\\to\\mathbb{R}$. Write $\\mathcal P_n$ for the cone of complex Hermitian positive-definite $n\\times n$ matrices, ordered by $A\\preceq B$ when $B-A$ is positive semidefinite. Define $f(A)$ by applying $f$ to the eigenvalues of $A$ in a unitary diagonalization. Let $d_f(A,B)=\\|f(A)-f(B)\\|_F$, where $\\|\\cdot\\|_F$ is the Frobenius norm.\n\nThe function $f$ is **radially convex of order $n$** if every $A,C,B\\in\\mathcal P_n$ with $A\\preceq C\\preceq B$ satisfies\n$$\nd_f(A,C)\\le d_f(A,B)\n\\qquad\\text{and}\\qquad\nd_f(C,B)\\le d_f(A,B).\n$$\n\nThe function $f$ is **matrix monotone of degree $n$** if either $f(A)\\preceq f(B)$ for every $A,B\\in\\mathcal P_n$ with $A\\preceq B$, or $f(B)\\preceq f(A)$ for every such pair.\n\nThe conjecture asserts that for every $n$ and $f$ as above, radial convexity of order $n$ is equivalent to matrix monotonicity of degree $n$.",
+          "title": "Czerwińska–Franco–Merino Conjecture 4.10 on Frobenius radial convexity and matrix monotonicity",
+          "value": "The conjecture asks whether the two endpoint distance bounds on ordered matrix intervals determine Loewner monotonicity at the same matrix size."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 1$ 为整数，且 $f:(0,\\infty)\\to\\mathbb{R}$。记 $\\mathcal P_n$ 为所有 $n\\times n$ 复 Hermitian 正定矩阵组成的锥，赋予 Loewner 序，即 $A\\preceq B$ 当且仅当 $B-A$ 半正定。在 $A$ 的酉对角化中对其特征值逐一施加 $f$，得到 $f(A)$。令 $d_f(A,B)=\\|f(A)-f(B)\\|_F$，其中 $\\|\\cdot\\|_F$ 是 Frobenius 范数。\n\n若任取 $A,C,B\\in\\mathcal P_n$，只要 $A\\preceq C\\preceq B$ 就有\n$$\nd_f(A,C)\\le d_f(A,B)\n\\qquad\\text{且}\\qquad\nd_f(C,B)\\le d_f(A,B),\n$$\n则称 $f$ 具有 **$n$ 阶径向凸性**。\n\n若对所有满足 $A\\preceq B$ 的 $A,B\\in\\mathcal P_n$ 都有 $f(A)\\preceq f(B)$，或者对所有这样的矩阵对都有 $f(B)\\preceq f(A)$，则称 $f$ 具有 **$n$ 阶矩阵单调性**。\n\n猜想断言，对上述每个 $n$ 和 $f$，$n$ 阶径向凸性当且仅当 $n$ 阶矩阵单调性。",
+          "title": "Czerwińska–Franco–Merino 关于 Frobenius 径向凸性与矩阵单调性的猜想 4.10",
+          "value": "猜想问的是，矩阵有序区间上两条端点距离不等式能否判定同一矩阵维度的 Loewner 单调性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Malgorzata M. Czerwińska",
+          "Jose A. Franco",
+          "Allan Merino"
+        ],
+        "locator": "§4, Conjecture 4.10, p. 17.",
+        "path": "README.md",
+        "prior_credit": "Czerwińska, Franco, and Merino prove the implication from matrix monotonicity to radial convexity in Proposition 3.9 and the Frobenius converse for differentiable functions in degree two in Theorem 4.11. TrureTuring Blueprint Theorem 1.4 records a rational function that satisfies both radial inequalities on the full positive-definite cone in degree three and fails both matrix-monotonicity directions.",
+        "revision": "8dc22e1eb5644f3ddf3e092008cd0a8dee14df61",
+        "sha256": "2654cb8c45228ea1e72d8679420db82c2b4329c805f19bb388a5c5fba573757c"
+      },
+      "state": "preparing",
+      "target_digest": "3dd09762940779d52bfe4efc174768e63f42293a454bc91a3ef72af67e19eea5"
+    }
+  }
 }
